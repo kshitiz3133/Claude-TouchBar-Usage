@@ -13,7 +13,7 @@ let package = Package(
         .executableTarget(
             name: "ClaudeUsageTouchBar",
             dependencies: ["ClaudeUsageCore"],
-            resources: [.copy("Resources/Info.plist")]
+            exclude: ["Resources/Info.plist"]
         ),
         .testTarget(name: "ClaudeUsageCoreTests", dependencies: ["ClaudeUsageCore"]),
     ]
