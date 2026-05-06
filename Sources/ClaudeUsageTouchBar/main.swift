@@ -1,3 +1,7 @@
-// Stub entry point. Replaced in Task 14 by full NSApplication boot.
-import Foundation
-print("ClaudeUsageTouchBar — stub binary; rebuild after wiring AppDelegate.")
+import AppKit
+
+let app = NSApplication.shared
+let delegate = AppDelegate()
+app.delegate = delegate
+app.setActivationPolicy(.accessory)
+app.run()
