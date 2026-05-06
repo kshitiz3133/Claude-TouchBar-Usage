@@ -26,6 +26,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func poll(fetcher: UsageFetcher) {
+        if !ClaudeProcessDetector.isClaudeActive() {
+            UsageStore.shared.markIdle()
+            return
+        }
         Task { @MainActor in
             do {
                 let usage = try await fetcher.fetch()

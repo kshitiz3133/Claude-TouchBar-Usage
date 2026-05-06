@@ -53,6 +53,13 @@ final class BarsView: NSView {
 
     private func render() {
         let store = UsageStore.shared
+        if store.idle {
+            fiveHourBar.apply(percent: 0, dim: 0.3, gray: true)
+            sevenDayBar.apply(percent: 0, dim: 0.3, gray: true)
+            fiveHourLabel.stringValue = "—"
+            sevenDayLabel.stringValue = "—"
+            return
+        }
         let dim: Float = (store.lastError != nil) ? 0.5 : 1.0
         if let usage = store.lastGood {
             fiveHourBar.apply(percent: usage.fiveHour.utilization, dim: dim)
